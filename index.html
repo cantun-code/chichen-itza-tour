@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>奇琴伊察嘴賤導覽</title>
+  <style>
+    :root {
+      --ink: #241812;
+      --paper: #fbf6e8;
+      --sun: #f2b441;
+      --jade: #1c7f6b;
+      --oxide: #9f3f26;
+      --stone: #d8c8a9;
+      --night: #182226;
+      --white: #fffdf7;
+      --shadow: 0 18px 55px rgba(36, 24, 18, .18);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(251, 246, 232, .92), rgba(251, 246, 232, .98)),
+        radial-gradient(circle at 10% 10%, rgba(242, 180, 65, .28), transparent 30%),
+        radial-gradient(circle at 90% 0%, rgba(28, 127, 107, .18), transparent 28%);
+      line-height: 1.75;
+    }
+
+    a { color: inherit; }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -48px;
+      padding: 10px 14px;
+      background: var(--night);
+      color: white;
+      z-index: 10;
+    }
+
+    .skip-link:focus { top: 12px; }
+
+    header {
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      color: var(--white);
+      background:
+        linear-gradient(180deg, rgba(24, 34, 38, .16), rgba(24, 34, 38, .86)),
+        url("https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/1280px-Chichen_Itza_3.jpg") center / cover;
+    }
+
+    .hero {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 88px 0 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, .42);
+      background: rgba(24, 34, 38, .45);
+      font-size: .86rem;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 880px;
+      margin: 18px 0 14px;
+      font-size: clamp(2.4rem, 7vw, 5.8rem);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(1.06rem, 2.3vw, 1.34rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 15px;
+      border: 2px solid rgba(255, 255, 255, .76);
+      background: rgba(255, 253, 247, .12);
+      color: white;
+      text-decoration: none;
+      font-weight: 900;
+      backdrop-filter: blur(8px);
+    }
+
+    .button.primary {
+      border-color: var(--sun);
+      background: var(--sun);
+      color: #23150d;
+    }
+
+    .sun-strip {
+      background: var(--night);
+      color: var(--white);
+      border-top: 4px solid var(--sun);
+    }
+
+    .sun-strip .inner,
+    main,
+    footer .inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .sun-strip .inner {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      padding: 22px 0;
+      align-items: center;
+    }
+
+    .sun-strip strong {
+      color: var(--sun);
+    }
+
+    .route {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .route a {
+      min-height: 48px;
+      padding: 9px 10px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    main { padding: 52px 0 32px; }
+
+    .intro {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 46px;
+    }
+
+    .guide-note {
+      position: sticky;
+      top: 16px;
+      padding: 18px;
+      background: var(--white);
+      border-left: 6px solid var(--oxide);
+      box-shadow: var(--shadow);
+    }
+
+    .guide-note h2,
+    .stop h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 4vw, 2.55rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .guide-note p { margin: 0; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .fact {
+      padding: 14px;
+      background: rgba(255, 253, 247, .78);
+      border: 1px solid rgba(36, 24, 18, .12);
+      min-height: 118px;
+    }
+
+    .fact b {
+      display: block;
+      color: var(--oxide);
+      font-size: 1.55rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stop {
+      margin: 0 0 42px;
+      background: rgba(255, 253, 247, .72);
+      border: 1px solid rgba(36, 24, 18, .14);
+      box-shadow: var(--shadow);
+      overflow: clip;
+    }
+
+    .stop-media {
+      display: grid;
+      grid-template-columns: 1fr .92fr;
+      min-height: 370px;
+      background: var(--stone);
+    }
+
+    .stop:nth-of-type(even) .stop-media {
+      grid-template-columns: .92fr 1fr;
+    }
+
+    .stop:nth-of-type(even) .photo {
+      order: 2;
+    }
+
+    .photo {
+      min-height: 370px;
+      background: linear-gradient(135deg, rgba(28, 127, 107, .72), rgba(159, 63, 38, .72));
+      position: relative;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 370px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo figcaption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      max-width: calc(100% - 24px);
+      padding: 6px 8px;
+      background: rgba(24, 34, 38, .72);
+      color: white;
+      font-size: .78rem;
+    }
+
+    .stop-head {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(22px, 4vw, 42px);
+      background:
+        linear-gradient(135deg, rgba(255, 253, 247, .94), rgba(251, 246, 232, .86)),
+        repeating-linear-gradient(90deg, rgba(36, 24, 18, .08) 0 1px, transparent 1px 18px);
+    }
+
+    .stop-number {
+      width: fit-content;
+      margin-bottom: 12px;
+      padding: 4px 9px;
+      background: var(--jade);
+      color: white;
+      font-size: .84rem;
+      font-weight: 900;
+    }
+
+    .stop-head p {
+      margin: 0;
+      font-size: 1.04rem;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: rgba(36, 24, 18, .12);
+    }
+
+    .beat {
+      padding: clamp(18px, 3vw, 28px);
+      background: var(--white);
+    }
+
+    .beat strong {
+      display: block;
+      color: var(--oxide);
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    .beat p { margin: 0; }
+
+    .quote {
+      margin: 42px 0 18px;
+      padding: clamp(24px, 5vw, 42px);
+      background: var(--night);
+      color: var(--white);
+      border-bottom: 6px solid var(--sun);
+    }
+
+    .quote h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 4vw, 3.15rem);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .quote p {
+      max-width: 820px;
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    footer {
+      padding: 28px 0 46px;
+      background: #efe4cb;
+      color: #3b2b20;
+    }
+
+    footer p {
+      margin: 0 0 10px;
+      font-size: .94rem;
+    }
+
+    .sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: .88rem;
+    }
+
+    .sources a {
+      padding: 6px 9px;
+      background: rgba(255, 253, 247, .76);
+      border: 1px solid rgba(36, 24, 18, .14);
+    }
+
+    @media (max-width: 860px) {
+      header { min-height: 88vh; }
+
+      .sun-strip .inner,
+      .intro,
+      .stop-media,
+      .stop:nth-of-type(even) .stop-media,
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .stop:nth-of-type(even) .photo { order: 0; }
+
+      .route,
+      .facts {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .guide-note { position: static; }
+    }
+
+    @media (max-width: 540px) {
+      .route,
+      .facts {
+        grid-template-columns: 1fr;
+      }
+
+      .button,
+      .route a {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .photo,
+      .photo img {
+        min-height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#tour">跳到導覽內容</a>
+
+  <header>
+    <section class="hero" aria-label="奇琴伊察導覽開場">
+      <span class="eyebrow">20 年老油條導遊現場開嘴</span>
+      <h1>奇琴伊察：太陽很毒，馬雅人更狠</h1>
+      <p>各位團員，水拿好、防曬補好。這不是普通遺址散步，這是馬雅文明用石頭、天文、祭祀和職場式高壓管理，對現代人進行精神收驚。</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#tour">開始被太陽教育</a>
+        <a class="button" href="#sun">先聽防曬碎念</a>
+      </div>
+    </section>
+  </header>
+
+  <aside class="sun-strip" id="sun">
+    <div class="inner">
+      <p><strong>導遊貼心提醒：</strong>防曬請塗到耳朵、脖子後面和手背。不要跟猶加敦太陽賭尊嚴，牠沒有同理心，也不收加班申請。</p>
+      <nav class="route" aria-label="核心景點快速跳轉">
+        <a href="#castillo">卡斯蒂略金字塔</a>
+        <a href="#ballcourt">大球場</a>
+        <a href="#venus">金星平台</a>
+        <a href="#warriors">武士神廟</a>
+        <a href="#cenote">聖井</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main id="tour">
+    <section class="intro" aria-label="導覽摘要">
+      <div class="guide-note">
+        <h2>上車前先講清楚</h2>
+        <p>今天我們不背課本，我們看古代人怎麼把曆法蓋成金字塔、把球賽打成生死企劃、把金星追蹤成神明排班表、把辦公區蓋成軍事總部，最後再把最貴的東西丟進井裡求雨。現代人丟硬幣許願，馬雅人丟 KPI。</p>
+      </div>
+      <div class="facts" aria-label="重點事實">
+        <div class="fact"><b>365</b>卡斯蒂略四面階梯加平台常被解讀為太陽年的天數。</div>
+        <div class="fact"><b>168m</b>大球場長約 168 公尺，是中美洲最大、保存最好的球場之一。</div>
+        <div class="fact"><b>金星</b>平台獻給金星，位置在卡斯蒂略北側、通往聖井的路線旁。</div>
+        <div class="fact"><b>千柱</b>千柱群曾支撐大型屋頂空間，像古代行政區加市場。</div>
+        <div class="fact"><b>60m</b>聖井直徑約 60 公尺，是祭祀與水源信仰的重量級現場。</div>
+      </div>
+    </section>
+
+    <article class="stop" id="castillo">
+      <section class="stop-media">
+        <figure class="photo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/1280px-Chichen_Itza_3.jpg" alt="奇琴伊察卡斯蒂略金字塔正面">
+          <figcaption>El Castillo / Temple of Kukulcan</figcaption>
+        </figure>
+        <div class="stop-head">
+          <span class="stop-number">Stop 01</span>
+          <h2>卡斯蒂略金字塔</h2>
+          <p>馬雅版 Google Calendar，還是石灰岩訂閱制，取消不了。</p>
+        </div>
+      </section>
+      <section class="content">
+        <div class="beat"><strong>宇宙排班表</strong><p>這座金字塔四面各約 91 階，加上頂部平台常被算成 365。現代人連手機行事曆都會忘記開提醒，馬雅人直接把一年蓋成一座塔，強迫症強到石頭都得打卡。</p></div>
+        <div class="beat"><strong>羽蛇神下班秀</strong><p>春分、秋分前後，北側階梯會出現蛇形光影，好像庫庫爾坎慢慢爬下來巡場。沒有投影機，沒有網美補光燈，只有太陽準時上工。你們公司會議要是也這麼準，主管可能會感動到少講五分鐘。</p></div>
+        <div class="beat"><strong>金字塔包金字塔</strong><p>它裡面還包著更早期結構，像古代版俄羅斯娃娃。主管改需求時說「不要拆，外面再包一層」，原來不是現代軟體業發明的，是古文明早就示範過。</p></div>
+        <div class="beat"><strong>不要爬，拜託</strong><p>以前遊客可以爬，現在不能。不是神明小氣，是人類太愛挑戰重力。你看起來很有文化，但一曬暈就只剩保險理賠文化。</p></div>
+      </section>
+    </article>
+
+    <article class="stop" id="ballcourt">
+      <section class="stop-media">
+        <figure class="photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/GreatBallCourt-interior.jpg?width=1280" alt="奇琴伊察大球場兩側高牆">
+          <figcaption>Great Ballcourt</figcaption>
+        </figure>
+        <div class="stop-head">
+          <span class="stop-number">Stop 02</span>
+          <h2>大球場</h2>
+          <p>古代球賽，不是友誼第一，是宇宙秩序先不要崩潰。</p>
+        </div>
+      </section>
+      <section class="content">
+        <div class="beat"><strong>最大尾牙舞台</strong><p>大球場長約 168 公尺、寬約 70 公尺，牆高壓迫感很足。你以為這是運動場？這裡比較像神明、政治和群眾情緒一起開的年度尾牙，抽到上台表演的人臉色都不會太好。</p></div>
+        <div class="beat"><strong>球很重，人生更重</strong><p>球員用臀部、手肘、膝蓋碰橡膠球，目標是高牆上的石環。現代人去健身房滑手機都喊累，馬雅人拿身體打石牆旁邊的宗教壓力球，隔天不是鐵腿，是靈魂請病假。</p></div>
+        <div class="beat"><strong>浮雕不走溫馨路線</strong><p>牆面浮雕有球員與斬首場景，血流被表現成蛇。學者對祭祀對象與規則仍有討論，但可以確定，這裡的賽後檢討絕對比你主管的檢討會更有陰影。</p></div>
+        <div class="beat"><strong>天然擴音器</strong><p>大球場聲學效果很驚人，聲音能傳得很遠。古代沒有麥克風，石牆就是音控。各位可以拍手試試，但不要拍到像廟口開賣，文明古城還是要一點假象。</p></div>
+      </section>
+    </article>
+
+    <article class="stop" id="venus">
+      <section class="stop-media">
+        <figure class="photo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Platform_of_Venus_Chichen_Itza_02.JPG/1280px-Platform_of_Venus_Chichen_Itza_02.JPG" alt="奇琴伊察金星平台的階梯與蛇首雕刻">
+          <figcaption>Platform of Venus</figcaption>
+        </figure>
+        <div class="stop-head">
+          <span class="stop-number">Stop 03</span>
+          <h2>金星平台</h2>
+          <p>古代天文追星族，不追偶像塌房，追金星出勤。</p>
+        </div>
+      </section>
+      <section class="content">
+        <div class="beat"><strong>金星不是浪漫，是行程表</strong><p>金星平台獻給金星，馬雅人非常重視這顆忽明忽暗、早晚換班的行星。現代人看金星想到愛情，馬雅菁英看金星想到戰爭、儀式、政治時機。你以為星座很會情緒勒索？古代天文直接勒索整座城。</p></div>
+        <div class="beat"><strong>位置很會卡位</strong><p>它位在卡斯蒂略北側、往聖井方向的動線附近，等於站在大廣場的流量入口。這不是隨便放個石台，是古代版黃金店面。現代店租貴到哭，馬雅人直接用神明與天象幫自己開定位廣告。</p></div>
+        <div class="beat"><strong>裡面挖到謎樣石錐</strong><p>考古學家在平台內部發現一批大型石錐，功能到現在仍不完全明確。歷史有時候就是這樣，挖出東西很興奮，下一秒大家開始開會：「所以這到底幹嘛用的？」馬雅人留下沉默，學者留下論文，導遊留下嘴。</p></div>
+        <div class="beat"><strong>儀式感過量</strong><p>西文資料也常提到金星平台可能用於儀式、舞蹈或祭典。想像一下，古代人在這裡配合天象開大型活動，沒有音響、沒有燈控，但有神明壓力。現代人活動延期是因為下雨，馬雅人活動延期可能是金星還沒打卡。</p></div>
+      </section>
+    </article>
+
+    <article class="stop" id="warriors">
+      <section class="stop-media">
+        <figure class="photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chichen%20Itza%20-%20Templo%20de%20los%20Guerreros%202.jpg?width=1280" alt="武士神廟與前方石柱群">
+          <figcaption>Temple of the Warriors / Group of a Thousand Columns</figcaption>
+        </figure>
+        <div class="stop-head">
+          <span class="stop-number">Stop 04</span>
+          <h2>武士神廟與千柱群</h2>
+          <p>軍事、宗教、行政，一站式壓力管理中心。</p>
+        </div>
+      </section>
+      <section class="content">
+        <div class="beat"><strong>半躺不是耍廢</strong><p>神廟上方有恰克摩爾雕像，姿勢像週日吃太飽的叔叔，但肚子上的盤子很可能跟祭品供奉有關。馬雅人連躺著都在上班，職場奴性輸了。</p></div>
+        <div class="beat"><strong>千柱不是裝飾強迫症</strong><p>這些柱子以前可能撐著大屋頂，形成集會、市場或行政空間。現在看起來像古代停車場柱列，當年可是權力辦公區。只是他們的會議紀錄比較少，威嚇效果比較多。</p></div>
+        <div class="beat"><strong>文化混血總部</strong><p>這裡有強烈托爾特克影響，武士形象、羽蛇神、柱廊都讓奇琴伊察不只是馬雅小清新。這是跨區域權力總部，還是那種會說「我們是一個大家庭」但祭祀名單照排的大家庭。</p></div>
+        <div class="beat"><strong>背影照請快</strong><p>柱群很適合拍「我在古文明裡思考人生」的背影照。但請不要站到石化，後面團員也在思考人生，而且他們的主題是怎麼把你從照片裡裁掉。</p></div>
+      </section>
+    </article>
+
+    <article class="stop" id="cenote">
+      <section class="stop-media">
+        <figure class="photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sacred%20Cenote%203%20(4387944638).jpg?width=1280" alt="奇琴伊察聖井的圓形石灰岩井壁與綠色水面">
+          <figcaption>Cenote Sagrado</figcaption>
+        </figure>
+        <div class="stop-head">
+          <span class="stop-number">Stop 05</span>
+          <h2>聖井</h2>
+          <p>古代許願池，只是願望很硬，代價也很硬。</p>
+        </div>
+      </section>
+      <section class="content">
+        <div class="beat"><strong>水就是命</strong><p>猶加敦半島地表河流少，石灰岩地形讓水藏在地下，所以 cenote 不只是漂亮水池，是文明續命點。沒有水，城市就不是城市，是大型曬乾企劃。</p></div>
+        <div class="beat"><strong>雨神客服中心</strong><p>聖井直徑約 60 公尺，古人把它視為跟雨神恰克溝通的重要入口。現代人求加薪拜財神，馬雅人求下雨直接把祭品送進井裡，效率很高，道德部門很忙。</p></div>
+        <div class="beat"><strong>考古不是鬼故事大賽</strong><p>井中發現玉器、金器、陶器、香料與人類遺骸，確實指向祭祀功能。但也別講成每天固定丟人表演，歷史不是驚悚片預告。它更像信仰、恐懼與政治操作一起熬的濃湯。</p></div>
+        <div class="beat"><strong>不要可愛打卡過頭</strong><p>站在井邊請有點敬意。這裡是水源、神話、死亡與希望混在一起的地方，不是「今天穿搭好適合古文明」攝影棚。你可以拍照，但不要把神聖感拍成團購廣告。</p></div>
+      </section>
+    </article>
+
+    <section class="quote" aria-label="結尾提醒">
+      <h2>收隊前再補一次防曬</h2>
+      <p>各位今天帶回照片、知識和一點對馬雅強迫症的敬意就好，不要帶回中暑。水喝完、帽子戴好、垃圾帶走。導遊我專精馬雅文明，不兼職幫你收驚。</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <p>史實與圖片參考：El Castillo、Chichen Itza、Sacred Cenote 與 Wikimedia Commons。部分圖片若離線開啟會依網路狀態載入。</p>
+      <div class="sources" aria-label="資料來源">
+        <a href="https://en.wikipedia.org/wiki/El_Castillo,_Chichen_Itza">El Castillo</a>
+        <a href="https://en.wikipedia.org/wiki/Chichen_Itza">Chichen Itza</a>
+        <a href="https://en.wikipedia.org/wiki/Sacred_Cenote">Sacred Cenote</a>
+        <a href="https://commons.wikimedia.org/wiki/File:GreatBallCourt-interior.jpg">Ballcourt Image Credit</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Platform_of_Venus_Chichen_Itza_02.JPG">Venus Platform Image Credit</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Chichen_Itza_-_Templo_de_los_Guerreros_2.jpg">Temple Image Credit</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Sacred_Cenote_3_(4387944638).jpg">Cenote Image Credit</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
